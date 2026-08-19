@@ -94,7 +94,7 @@ environment-dependent in a pipeline gets disabled the first time it flakes.
 | Suite | Covers |
 |---|---|
 | `test_00_identity` | register, approve, login, roles, bans |
-| `test_01_publishing` | the nine-state workflow end to end |
+| `test_01_publishing` | the publishing workflow end to end |
 | `test_02_purchase` | the full saga: debit, ownership, 70/30 split |
 | `test_03_refund` | the twelve-hour window and its reversals |
 | `test_04_gift` | gifting, the message fee, non-refundability |
@@ -192,8 +192,10 @@ The seeder creates one account per role, all sharing a password it prints on com
 
 1. **Public browsing** — open the storefront signed out. Games, festivals and the community
    are readable without an account.
-2. **Register** — sign up; the account lands `PENDING`.
-3. **Admin approves** — sign in as admin, approve the registration, grant a role.
+2. **Register** — sign up; the account lands `ACTIVE` as a `BASIC_USER` and can sign in
+   immediately.
+3. **Admin grants a role** — sign in as admin and grant `DEVELOPER`. Only role upgrades go
+   through an administrator, not registration itself.
 4. **Developer publishes** — register a game, upload art, add a build, submit.
 5. **Support reviews** — open the review queue, approve, suggest a price.
 6. **Developer prices and publishes** — accept the price, publish. The game appears in the

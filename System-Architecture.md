@@ -198,7 +198,7 @@ graph TB
     end
 
     subgraph domain["Domain layer — no I/O"]
-        game["<b>Game</b> aggregate<br/>9-state machine,<br/>versions, media, promotions"]
+        game["<b>Game</b> aggregate<br/>10-state machine,<br/>versions, media, promotions"]
         ownership["<b>Ownership</b><br/>entitlement records"]
         rules["<b>Invariants</b><br/>illegal transition = 409"]
     end
@@ -245,8 +245,8 @@ The dependency rule is enforced, not merely intended: the domain layer imports n
 
 | Service | Owns | Key decision |
 |---|---|---|
-| **auth-profile-service** | Accounts, roles, sessions, profiles, presence | Registration lands `PENDING` — an admin decides. Passwords hashed with bcrypt off the event loop. |
-| **catalog-service** | Games, the nine-state publishing workflow, ownership | An illegal state transition is a 409, not a no-op. Ownership lives here, not in Order. |
+| **auth-profile-service** | Accounts, roles, sessions, profiles, presence | Registration lands `ACTIVE`; only role upgrades need an administrator. Passwords hashed with bcrypt off the event loop. |
+| **catalog-service** | Games, the publishing workflow, ownership | An illegal state transition is a 409, not a no-op. Ownership lives here, not in Order. |
 | **order-service** | Purchases, gifts, pre-orders, instalments | Orchestrates the purchase saga. Money never moves here — it publishes commands. |
 | **wallet-service** | Balances, append-only ledger, gift cards, discounts | The ledger is the source of truth; the balance column is a cached projection reconciled on demand. |
 | **payment-service** | Payment intents, bank callbacks | An Anti-Corruption Layer. One switch chooses the provider; a sandbox bank ships with it. |
@@ -307,7 +307,7 @@ erDiagram
     GAME {
         uuid id PK
         uuid developer_id
-        enum state "9-state machine"
+        enum state "10-state machine"
         money final_price
         int discount_bps
     }
